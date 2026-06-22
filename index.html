@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>ポンジャン スコアボード</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════
+       START SCREEN
+  ═══════════════════════════════════════════════ -->
+  <div id="screen-start" class="screen">
+    <div class="start-logo">
+      <div class="emoji-logo">🎲</div>
+      <h1>ポンジャン</h1>
+      <p class="subtitle">スコアボード</p>
+    </div>
+    <div class="start-buttons">
+      <button id="btn-new-game" class="btn btn-primary">新しいゲームを始める</button>
+      <button id="btn-resume" class="btn btn-secondary" style="display:none">前回の続きから</button>
+      <button id="btn-history" class="btn btn-ghost">ゲーム履歴</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       PLAYER SETUP SCREEN
+  ═══════════════════════════════════════════════ -->
+  <div id="screen-player-setup" class="screen">
+    <div class="card">
+      <div class="setup-section">
+        <h2>参加人数</h2>
+        <div class="player-count-btns">
+          <button class="btn-player-count" data-count="3">3人</button>
+          <button class="btn-player-count selected" data-count="4">4人（おすすめ）</button>
+        </div>
+      </div>
+
+      <div class="setup-section">
+        <h2>プレイヤーの名前（座席順）</h2>
+
+        <div id="player-row-0" class="player-input-row">
+          <span class="seat-label">①</span>
+          <input id="player-name-0" type="text" placeholder="例: さくら" maxlength="8">
+        </div>
+        <div id="player-row-1" class="player-input-row">
+          <span class="seat-label">②</span>
+          <input id="player-name-1" type="text" placeholder="例: はな" maxlength="8">
+        </div>
+        <div id="player-row-2" class="player-input-row">
+          <span class="seat-label">③</span>
+          <input id="player-name-2" type="text" placeholder="例: たろう" maxlength="8">
+        </div>
+        <div id="player-row-3" class="player-input-row">
+          <span class="seat-label">④</span>
+          <input id="player-name-3" type="text" placeholder="例: じろう" maxlength="8">
+        </div>
+      </div>
+
+      <div class="setup-section">
+        <h2>最初の親は誰ですか？</h2>
+        <div id="dealer-options" class="dealer-options"></div>
+      </div>
+
+      <button id="btn-start-game" class="btn btn-primary">ゲーム開始</button>
+      <button id="btn-back-to-start" class="btn btn-ghost mt-8">← 戻る</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       GAME SCREEN
+  ═══════════════════════════════════════════════ -->
+  <div id="screen-game" class="screen">
+    <div class="app-header">
+      <h1>ポンジャン スコアボード</h1>
+      <span id="game-round-info" class="round-info"></span>
+    </div>
+
+    <!-- Score board -->
+    <div class="card">
+      <table class="score-table">
+        <thead>
+          <tr>
+            <th>順位</th>
+            <th>名前</th>
+            <th>チップ</th>
+          </tr>
+        </thead>
+        <tbody id="score-tbody"></tbody>
+      </table>
+    </div>
+
+    <!-- Main action button -->
+    <div class="game-controls-main">
+      <button id="btn-win-entry" class="btn btn-accent">🎉 ポンジャン！入力</button>
+    </div>
+
+    <!-- History panel -->
+    <div class="card history-panel" id="history-panel">
+      <button id="btn-toggle-history" class="history-toggle">ラウンド履歴 ▼</button>
+      <ul id="round-history-list" class="round-history-list"></ul>
+    </div>
+
+    <!-- Bottom controls -->
+    <div class="game-controls-bottom">
+      <button id="btn-draw-round" class="btn btn-outline">流局</button>
+      <button id="btn-undo" class="btn btn-outline">一手戻す</button>
+      <button id="btn-end-game" class="btn btn-outline" style="color:var(--color-minus);border-color:var(--color-minus)">終了</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       RESULT SCREEN
+  ═══════════════════════════════════════════════ -->
+  <div id="screen-result" class="screen">
+    <div class="result-header">
+      <h1>ゲーム終了！</h1>
+    </div>
+
+    <div class="card">
+      <ul id="result-rank-list" class="result-rank-list"></ul>
+    </div>
+
+    <div class="card">
+      <div class="section-title">ラウンド一覧</div>
+      <ul id="result-round-list" class="result-round-list"></ul>
+    </div>
+
+    <div class="result-actions">
+      <button id="btn-home" class="btn btn-outline">ホームへ</button>
+      <button id="btn-play-again" class="btn btn-primary" style="flex:2">もう一度</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       HISTORY SCREEN
+  ═══════════════════════════════════════════════ -->
+  <div id="screen-history" class="screen">
+    <div class="app-header">
+      <h1>ゲーム履歴</h1>
+    </div>
+    <div id="history-list"></div>
+    <button id="btn-history-back" class="btn btn-ghost">← ホームへ戻る</button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       WIN ENTRY MODAL
+  ═══════════════════════════════════════════════ -->
+  <div id="modal-win-entry" class="modal-overlay">
+    <div class="modal-sheet">
+      <div class="modal-title">ポンジャン！🎉</div>
+
+      <div class="modal-section-label">あがった人</div>
+      <div id="winner-options" class="radio-options"></div>
+
+      <div class="modal-section-label">役（あがり手）</div>
+      <div id="yaku-list" class="yaku-list"></div>
+
+      <div class="modal-section-label">スペシャルボーナス</div>
+      <div class="bonus-options">
+        <label class="bonus-item">
+          <input type="checkbox" id="bonus-bikkuri" class="bonus-check">
+          <span>びっくりリーチ</span>
+          <span class="bonus-pts">+50pt</span>
+        </label>
+        <label class="bonus-item">
+          <input type="checkbox" id="bonus-ippatsu" class="bonus-check">
+          <span>リーチ一発</span>
+          <span class="bonus-pts">+50pt</span>
+        </label>
+      </div>
+
+      <div class="modal-section-label">あがり方</div>
+      <div class="win-type-options radio-options">
+        <label class="radio-option">
+          <input type="radio" name="win-type" value="draw" checked>
+          <span>ツモ（山から）</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="win-type" value="discard">
+          <span>捨てパイ</span>
+        </label>
+      </div>
+
+      <div id="payer-row" class="payer-row">
+        <label>捨てた人:</label>
+        <select id="select-payer"></select>
+      </div>
+
+      <div class="modal-section-label">精算プレビュー</div>
+      <div class="preview-box">
+        <div id="preview-content"></div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="modal-cancel" class="btn btn-outline">キャンセル</button>
+        <button id="modal-confirm" class="btn btn-primary" style="flex:2">確定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       CONFIRM DIALOG
+  ═══════════════════════════════════════════════ -->
+  <div id="confirm-overlay" class="confirm-overlay">
+    <div class="confirm-dialog">
+      <p id="confirm-message"></p>
+      <div class="confirm-actions">
+        <button id="confirm-cancel" class="btn btn-outline">キャンセル</button>
+        <button id="confirm-ok" class="btn btn-primary">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts (order matters: data → logic → screens → main) -->
+  <script src="js/data/yaku.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/screens/start.js"></script>
+  <script src="js/screens/playerSetup.js"></script>
+  <script src="js/screens/winEntry.js"></script>
+  <script src="js/screens/game.js"></script>
+  <script src="js/screens/result.js"></script>
+  <script src="js/screens/history.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
