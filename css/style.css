@@ -568,6 +568,26 @@ body {
   transform: translateX(-50%) translateY(0);
 }
 
+/* ─── Ko-fi ─── */
+.kofi-section {
+  text-align: center;
+  padding: 20px 0 8px;
+  border-top: 1px solid var(--color-border);
+  margin-top: 8px;
+}
+.kofi-message {
+  font-size: 0.82rem;
+  color: #888;
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+.kofi-section a {
+  display: inline-block;
+}
+.kofi-section img {
+  height: 36px;
+}
+
 /* ─── Utility ─── */
 .section-title {
   font-size: 0.95rem;
