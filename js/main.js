@@ -30,6 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initGameScreen();
   initResultScreen();
   initHistoryScreen();
+  initInstall();
 
   navigateTo("start");
 });
